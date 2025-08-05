@@ -1,58 +1,93 @@
 {
-  "name": "bz-open-terminal-here",
-  "displayName": "Open Terminal Here(by BZ)",
+  "name": "bz-toolbox",
+  "displayName": "vscode toolbox by BZ",
   "publisher": "babakzarrinnbal",
-  "version": "0.0.2",
+  "version": "0.0.1",
   "engines": {
     "vscode": "^1.70.0"
   },
   "activationEvents": [
-    "onCommand:openTerminalHere.open",
-    "onCommand:openTerminalHere.compareWithBranch"
+    "onCommand:bztoolbox.open",
+    "onCommand:bztoolbox.compareToClipboard",
+    "onCommand:bztoolbox.compareFromClipboard"
   ],
   "main": "extension.js",
   "contributes": {
     "commands": [
       {
-        "command": "openTerminalHere.open",
+        "command": "bztoolbox.open",
         "title": "🖥️ Terminal"
       },
       {
-        "command": "openTerminalHere.compareWithBranch",
-        "title": "🔀 Compare"
+        "command": "bztoolbox.compareToClipboard",
+        "title": "Compare 📄 ➡️ 📋"
+      },
+      {
+        "command": "bztoolbox.compareFromClipboard",
+        "title": "Compare 📋 ➡️  📄"
+      },
+      {
+        "command": "bztoolbox.compareWithBranch",
+        "title": "Compare with branch"
       }
     ],
     "menus": {
       "explorer/context": [
         {
-          "command": "openTerminalHere.open",
+          "command": "bztoolbox.open",
           "when": "resourceScheme == 'file'",
           "group": "navigation"
         },
         {
-          "command": "openTerminalHere.compareWithBranch",
-          "when": "resourceScheme == 'file'",
-          "group": "navigation"
+          "command": "bztoolbox.compareFromClipboard",
+          "when": "resourceScheme == 'file' && !explorerResourceIsFolder",
+          "group": "compare"
+        },
+        {
+          "command": "bztoolbox.compareToClipboard",
+          "when": "resourceScheme == 'file' && !explorerResourceIsFolder",
+          "group": "compare"
+        },
+        {
+          "command": "bztoolbox.compareWithBranch",
+          "when": "resourceScheme == 'file' && !explorerResourceIsFolder",
+          "group": "compare"
         }
       ],
       "editor/title/context": [
         {
-          "command": "openTerminalHere.open",
+          "command": "bztoolbox.open",
           "group": "navigation"
         },
         {
-          "command": "openTerminalHere.compareWithBranch",
-          "group": "navigation"
+          "command": "bztoolbox.compareFromClipboard",
+          "group": "compare"
+        },
+        {
+          "command": "bztoolbox.compareToClipboard",
+          "group": "compare"
+        },
+        {
+          "command": "bztoolbox.compareWithBranch",
+          "group": "compare"
         }
       ],
       "scm/resourceState/context": [
         {
-          "command": "openTerminalHere.open",
+          "command": "bztoolbox.open",
           "group": "navigation"
         },
         {
-          "command": "openTerminalHere.compareWithBranch",
-          "group": "navigation"
+          "command": "bztoolbox.compareFromClipboard",
+          "group": "compare"
+        },
+        {
+          "command": "bztoolbox.compareToClipboard",
+          "group": "compare"
+        },
+        {
+          "command": "bztoolbox.compareWithBranch",
+          "group": "compare"
         }
       ]
     }
