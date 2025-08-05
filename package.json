@@ -1,0 +1,61 @@
+{
+  "name": "bz-open-terminal-here",
+  "displayName": "Open Terminal Here(by BZ)",
+  "publisher": "babakzarrinnbal",
+  "version": "0.0.2",
+  "engines": {
+    "vscode": "^1.70.0"
+  },
+  "activationEvents": [
+    "onCommand:openTerminalHere.open",
+    "onCommand:openTerminalHere.compareWithBranch"
+  ],
+  "main": "extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "openTerminalHere.open",
+        "title": "🖥️ Terminal"
+      },
+      {
+        "command": "openTerminalHere.compareWithBranch",
+        "title": "🔀 Compare"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "openTerminalHere.open",
+          "when": "resourceScheme == 'file'",
+          "group": "navigation"
+        },
+        {
+          "command": "openTerminalHere.compareWithBranch",
+          "when": "resourceScheme == 'file'",
+          "group": "navigation"
+        }
+      ],
+      "editor/title/context": [
+        {
+          "command": "openTerminalHere.open",
+          "group": "navigation"
+        },
+        {
+          "command": "openTerminalHere.compareWithBranch",
+          "group": "navigation"
+        }
+      ],
+      "scm/resourceState/context": [
+        {
+          "command": "openTerminalHere.open",
+          "group": "navigation"
+        },
+        {
+          "command": "openTerminalHere.compareWithBranch",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "categories": ["Other"]
+}
